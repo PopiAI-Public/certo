@@ -2,8 +2,10 @@ name: docker-publish
 
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
+    # PopiAI fork: images are built from the popiai branch and its tags
+    # (v<upstream>-popiai.<n>); upstream's main is only kept for syncing.
+    branches: [ popiai ]
+    tags: [ 'v*-popiai.*' ]
 
 env:
   REGISTRY: ghcr.io
