@@ -1,3 +1,5 @@
+import { getSupportEmail } from './support-email'
+
 interface Achievement {
   name: string
 }
@@ -29,6 +31,7 @@ export const generateCredentialExpirationEmail = ({
   daysLeft,
   expirationDate,
 }: ExpirationWarningParams) => {
+  const supportEmail = getSupportEmail()
   const formattedDate = expirationDate.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -45,7 +48,7 @@ export const generateCredentialExpirationEmail = ({
 
 View and renew your credential at: ${credentialUrl}
 
-If you have any questions, please contact the issuer or reach us at hello@schroedinger-hat.org
+If you have any questions, please contact the issuer or reach us at ${supportEmail}
 
 Thank you,
 The Certo Team`
@@ -91,7 +94,7 @@ The Certo Team`
 
     <p style="color: #718096; font-size: 14px;">
       If you believe this is an error or have questions, please contact the credential issuer or reach us at
-      <a href="mailto:hello@schroedinger-hat.org" style="color: #667eea;">hello@schroedinger-hat.org</a>.
+      <a href="mailto:${supportEmail}" style="color: #667eea;">${supportEmail}</a>.
     </p>
   </div>
 
