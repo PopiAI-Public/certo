@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const websiteUrl = useWebsiteUrl()
 const pageDescription = ref('Open source platform for digital credentials. Issue, verify, and share certificates using the Open Badges standard.')
 const pageTitle = ref('Certo - Digital Credential Platform')
 
@@ -19,11 +20,11 @@ useHead({
 useSeoMeta({
   description: pageDescription.value,
   ogDescription: pageDescription.value,
-  ogImage: `${WEBSITE_URL}/og-default.png`,
+  ogImage: `${websiteUrl}/og-default.png`,
   ogTitle: pageTitle.value,
-  ogUrl: WEBSITE_URL,
+  ogUrl: websiteUrl,
   twitterCard: 'summary_large_image',
-  twitterImage: `${WEBSITE_URL}/og-default.png`,
+  twitterImage: `${websiteUrl}/og-default.png`,
 })
 </script>
 

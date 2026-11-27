@@ -3,6 +3,7 @@ import Cookies from 'js-cookie'
 import { apiClient } from '~/api/api-client'
 import { useAuthStore } from '~/stores/auth'
 
+const websiteUrl = useWebsiteUrl()
 const { t } = useI18n()
 interface UserProfile {
   id: string
@@ -213,13 +214,13 @@ function formatDate(date: string) {
 useSeoMeta({
   description: pageDescription.value,
   ogDescription: pageDescription.value,
-  ogUrl: `${WEBSITE_URL}/profile`
+  ogUrl: `${websiteUrl}/profile`
 })
 
 useHead({
   title: t('profile.title'),
   link: [
-    { rel: 'canonical', href: `${WEBSITE_URL}/profile` }
+    { rel: 'canonical', href: `${websiteUrl}/profile` }
   ]
 })
 </script>

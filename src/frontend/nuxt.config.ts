@@ -143,6 +143,8 @@ export default defineNuxtConfig({
       brandName: process.env.NUXT_PUBLIC_BRAND_NAME || 'Certo',
       brandLogoUrl: process.env.NUXT_PUBLIC_BRAND_LOGO_URL || '/certo-logo-text.png',
       brandPrimaryColor: process.env.NUXT_PUBLIC_BRAND_PRIMARY_COLOR || '#5AB69F',
+      // Public URL of this deployment; overridable at runtime with NUXT_PUBLIC_WEBSITE_URL
+      websiteUrl: process.env.NUXT_PUBLIC_WEBSITE_URL || 'https://certo.schroedinger-hat.org',
     }
   },
   imports: {

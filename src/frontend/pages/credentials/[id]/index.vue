@@ -7,6 +7,7 @@ import type {
 import QRCode from 'qrcode'
 import { apiClient } from '~/api/api-client'
 
+const websiteUrl = useWebsiteUrl()
 const { t } = useI18n()
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -19,8 +20,8 @@ const credentialId = rawId
   ? decodeURIComponent(Array.isArray(rawId) ? rawId[0] : rawId)
   : ''
 
-const shareableUrl = `${WEBSITE_URL}/credentials/${encodeURIComponent(credentialId)}`
-const ogImageUrl = `${WEBSITE_URL}/.netlify/functions/og-credential?id=${encodeURIComponent(credentialId)}`
+const shareableUrl = `${websiteUrl}/credentials/${encodeURIComponent(credentialId)}`
+const ogImageUrl = `${websiteUrl}/.netlify/functions/og-credential?id=${encodeURIComponent(credentialId)}`
 
 // ============================================================================
 // 2. DATA FETCHING
@@ -232,7 +233,7 @@ useHead({
           'publisher': {
             '@type': 'Organization',
             'name': 'Certo',
-            'url': WEBSITE_URL,
+            'url': websiteUrl,
           },
         })
       },

@@ -2,19 +2,20 @@
 const { t } = useI18n()
 import { format } from '@formkit/tempo'
 
+const websiteUrl = useWebsiteUrl()
 const pageDescription = ref('Terms and conditions that apply whenever utilizing Certo')
 const { termsContent } = useTermsContent()
 
 useSeoMeta({
   description: pageDescription.value,
   ogDescription: pageDescription.value,
-  ogUrl: `${WEBSITE_URL}/terms-and-conditions`
+  ogUrl: `${websiteUrl}/terms-and-conditions`
 })
 
 useHead({
   title: termsContent.title,
   link: [
-    { rel: 'canonical', href: `${WEBSITE_URL}/terms-and-conditions` }
+    { rel: 'canonical', href: `${websiteUrl}/terms-and-conditions` }
   ]
 })
 

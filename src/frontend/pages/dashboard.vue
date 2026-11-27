@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { apiClient } from '~/api/api-client'
+
+const websiteUrl = useWebsiteUrl()
 const { t } = useI18n()
 definePageMeta({
   middleware: ['auth']
@@ -53,7 +55,7 @@ useSeoMeta({
 useHead({
   title: t('dashboard.title'),
   link: [
-    { rel: 'canonical', href: `${WEBSITE_URL}/dashboard` }
+    { rel: 'canonical', href: `${websiteUrl}/dashboard` }
   ]
 })
 
