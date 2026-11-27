@@ -145,6 +145,8 @@ export default defineNuxtConfig({
       brandPrimaryColor: process.env.NUXT_PUBLIC_BRAND_PRIMARY_COLOR || '#5AB69F',
       // Public URL of this deployment; overridable at runtime with NUXT_PUBLIC_WEBSITE_URL
       websiteUrl: process.env.NUXT_PUBLIC_WEBSITE_URL || 'https://certo.schroedinger-hat.org',
+      // LinkedIn company page ID for "Add to profile"; empty = send the issuer name instead
+      linkedinOrganizationId: process.env.NUXT_PUBLIC_LINKEDIN_ORGANIZATION_ID || '',
     }
   },
   imports: {

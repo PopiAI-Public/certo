@@ -387,12 +387,16 @@ function getLinkedInAddToProfileUrl() {
   const params = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: cert.name || cert.title || '',
-    organizationId: '53115782',
     issueYear: cert.issuanceDate ? new Date(cert.issuanceDate).getFullYear().toString() : '',
     issueMonth: cert.issuanceDate ? (new Date(cert.issuanceDate).getMonth() + 1).toString() : '',
     certId: cert.id,
     certUrl: shareableUrl
   })
+  // With a LinkedIn company page ID the issuing organization is linked;
+  // otherwise LinkedIn shows the issuer name as free text.
+  const organizationId = config.public.linkedinOrganizationId
+  if (organizationId) params.set('organizationId', String(organizationId))
+  else params.set('organizationName', getIssuerName())
   return `https://www.linkedin.com/profile/add?${params.toString()}`
 }
 
