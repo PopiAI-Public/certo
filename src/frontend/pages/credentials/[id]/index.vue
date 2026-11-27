@@ -395,8 +395,12 @@ function getLinkedInAddToProfileUrl() {
   // With a LinkedIn company page ID the issuing organization is linked;
   // otherwise LinkedIn shows the issuer name as free text.
   const organizationId = config.public.linkedinOrganizationId
-  if (organizationId) params.set('organizationId', String(organizationId))
-  else params.set('organizationName', getIssuerName())
+  if (organizationId) {
+    params.set('organizationId', String(organizationId))
+  }
+  else {
+    params.set('organizationName', getIssuerName())
+  }
   return `https://www.linkedin.com/profile/add?${params.toString()}`
 }
 
